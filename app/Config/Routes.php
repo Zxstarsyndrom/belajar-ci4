@@ -11,3 +11,8 @@ $routes->get('tentang', 'Beranda::tentang');
 $routes->get('pengguna/(:num)', 'Beranda::pengguna/$1');
 // Route halaman waktu
 $routes->get('waktu', 'Beranda::waktu');
+
+// routes latihan 1
+$routes->get('akademik', 'Akademik::index');
+$routes->get('matkul', 'Akademik::matkul');
+$routes->get('nilai/(:alphanum)', 'Akademik::nilai/$1');
