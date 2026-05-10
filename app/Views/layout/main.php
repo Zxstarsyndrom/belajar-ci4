@@ -37,6 +37,11 @@
                         </a>
                     </li>
                     <li class="nav-item">
+                        <a class="nav-link <?= str_contains(current_url(), '/galeri') ? 'active' : '' ?>" href="<?= base_url('galeri') ?>">
+                            <i class="bi bi-images"></i> Galeri
+                        </a>
+                    </li>
+                    <li class="nav-item">
                         <a class="nav-link" href="<?= base_url('tentang') ?>">
                             <i class="bi bi-info-circle"></i> Tentang
                         </a>

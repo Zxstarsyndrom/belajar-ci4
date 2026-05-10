@@ -23,5 +23,8 @@ $routes->get('nilai/(:alphanum)', 'Akademik::nilai/$1');
 // Route controller Demo
 $routes->get('demo', 'Demo::index');
 
+// Route halaman galeri
+$routes->get('galeri', 'Galeri::index');
+
 // Route halaman profil
 $routes->get('profil', 'profil::index');
