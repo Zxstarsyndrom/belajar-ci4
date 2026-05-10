@@ -75,3 +75,36 @@ if (!function_exists('status_badge')) {
         return "<span class='badge bg-{$warna}'>" . ucfirst($status) . "</span>";
     }
 }
+
+if (!function_exists('inisial_nama')) {
+    /**
+     * Buat inisial dari nama lengkap
+     * @param string $namaLengkap
+     * @return string Inisial huruf kapital, misalnya "BS"
+     */
+    function inisial_nama(string $namaLengkap): string
+    {
+        $kata = preg_split('/\s+/', trim($namaLengkap));
+        $inisial = array_map(fn($item) => mb_strtoupper(mb_substr($item, 0, 1)), array_filter($kata));
+        return implode('', $inisial);
+    }
+}
+
+if (!function_exists('avatar_url')) {
+    /**
+     * Menghasilkan URL avatar dari ui-avatars.com berdasarkan nama
+     * @param string $nama
+     * @return string URL avatar
+     */
+    function avatar_url(string $nama): string
+    {
+        $query = http_build_query([
+            'name' => $nama,
+            'background' => '0D6EFD',
+            'color' => 'ffffff',
+            'size' => 256,
+            'rounded' => 'true',
+        ]);
+        return 'https://ui-avatars.com/api/?' . $query;
+    }
+}
