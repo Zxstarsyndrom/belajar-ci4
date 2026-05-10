@@ -69,8 +69,8 @@
                         <li class="breadcrumb-item">
                             <a href="<?= base_url('/') ?>">Beranda</a>
                         </li>
-                        <?php foreach ($breadcrumb as $crumb): ?>
-                            <?php if ($loop->last): ?>
+                        <?php foreach ($breadcrumb as $index => $crumb): ?>
+                            <?php if ($index === count($breadcrumb) - 1): ?>
                                 <li class="breadcrumb-item active"><?= esc($crumb['label']) ?></li>
                             <?php else: ?>
                                 <li class="breadcrumb-item">

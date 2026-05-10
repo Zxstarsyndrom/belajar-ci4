@@ -1,3 +1,15 @@
+<?php
+
+/**
+ * @var string $judul
+ * @var int $tahun
+ * @var array<string> $warna
+ * @var array{nama:string, email:string} $user
+ * @var array<array{id:int, nama:string, harga:int}> $produk
+ * @var bool $show_footer
+ * @var string|null $promo
+ */
+?>
 <?= $this->extend('layout/main') ?>
 <?= $this->section('content') ?>
 <h1><?= esc($judul) ?></h1>
