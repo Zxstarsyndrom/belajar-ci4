@@ -21,7 +21,7 @@
                 <div class="row">
                     <div class="col-md-4 text-center">
                         <img src="<?= esc(avatar_url($profil['nama'])) ?>" alt="Avatar <?= esc($profil['nama']) ?>" class="rounded-circle mb-3" width="140" height="140">
-                        <div class="fs-4 fw-bold mb-1"><?= esc(inisial_nama($profil['nama'])) ?></div>
+                        <div class="fs-4 fw-bold mb-1"><?= esc(inisial_nama($profil['nama'])) ?></div>``
                     </div>
                     <div class="col-md-8">
                         <table class="table table-borderless">

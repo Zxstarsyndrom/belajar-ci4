@@ -46,14 +46,19 @@
                             <i class="bi bi-info-circle"></i> Tentang
                         </a>
                     </li>
+                    <li class="nav-item">
+                        <a class="nav-link <?= str_contains(current_url(), '/profil') ? 'active' : '' ?>" href="<?= base_url('profil') ?>">
+                            <i class="bi bi-person-vcard"></i> Profil
+                        </a>
+                    </li>
                 </ul>
 
                 <div class="navbar-nav">
                     <?php if (session()->get('logged_in')): ?>
-                        <span class="navbar-text me-3 text-light">
+                        <a class="nav-link me-3" href="<?= base_url('profil') ?>">
                             <i class="bi bi-person-circle"></i>
                             <?= esc(session()->get('nama')) ?>
-                        </span>
+                        </a>
                         <a class="btn btn-outline-light btn-sm" href="<?= base_url('logout') ?>">
                             <i class="bi bi-box-arrow-right"></i> Logout
                         </a>
