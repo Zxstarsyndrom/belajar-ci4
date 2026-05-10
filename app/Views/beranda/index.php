@@ -39,7 +39,6 @@
             </div>
         </div>
     </div>
-    11
 
     <div class='col-md-3'>
         <div class='card text-center h-100 border-info'>

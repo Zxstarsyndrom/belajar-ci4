@@ -42,7 +42,7 @@
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="<?= base_url('tentang') ?>">
+                        <a class="nav-link <?= current_url() === base_url('tentang') ? 'active' : '' ?>" href="<?= base_url('tentang') ?>">
                             <i class="bi bi-info-circle"></i> Tentang
                         </a>
                     </li>
@@ -133,6 +133,7 @@
         </div>
     </footer>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <?= $this->renderSection('scripts') ?>
 </body>
 
 </html>
