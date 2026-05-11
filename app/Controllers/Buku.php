@@ -122,6 +122,18 @@ dihapus.");
         return redirect()->to('/buku');
     }
     // ──────────────────────────────────────
+    // READ - Statistik Buku
+    // ──────────────────────────────────────
+    public function statistik(): string
+    {
+        $data = [
+            'title' => 'Statistik Buku',
+            'statistik' => $this->bukuModel->getStatistik(),
+        ];
+        return view('buku/statistik', $data);
+    }
+
+    // ──────────────────────────────────────
     // EXPORT - CSV
     // ──────────────────────────────────────
     public function ekspor()
