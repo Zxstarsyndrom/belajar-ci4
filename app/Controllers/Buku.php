@@ -122,6 +122,42 @@ dihapus.");
         return redirect()->to('/buku');
     }
     // ──────────────────────────────────────
+    // EXPORT - CSV
+    // ──────────────────────────────────────
+    public function ekspor()
+    {
+        $buku = $this->bukuModel->getBukuDenganKategori();
+        $filename = 'buku-export-' . date('Y-m-d') . '.csv';
+
+        ob_start();
+        $output = fopen('php://output', 'w');
+        
+        // CSV Header
+        fputcsv($output, ['No', 'Kode', 'Judul', 'Penulis', 'Penerbit', 'Tahun', 'Stok', 'Kategori']);
+
+        // Data
+        $no = 1;
+        foreach ($buku as $row) {
+            fputcsv($output, [
+                $no++,
+                $row['kode_buku'],
+                $row['judul'],
+                $row['penulis'],
+                $row['penerbit'],
+                $row['tahun'],
+                $row['stok'],
+                $row['nama_kategori'] ?: '-'
+            ]);
+        }
+        fclose($output);
+        $csvData = ob_get_clean();
+
+        return response()->setContentType('text/csv')
+                         ->setHeader('Content-Disposition', 'attachment; filename="' . $filename . '"')
+                         ->setBody($csvData);
+    }
+
+    // ──────────────────────────────────────
     // PRIVATE HELPER - Kumpulkan data dari form
     // ──────────────────────────────────────
     private function ambilDataForm(): array
