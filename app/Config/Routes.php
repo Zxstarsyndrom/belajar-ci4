@@ -74,6 +74,7 @@ $routes->group('', ['filter' => 'auth'], function ($routes) {
     // Area admin - hanya role admin
     $routes->group('admin', ['filter' => 'role:admin'], function ($routes) {
         $routes->get('/', 'Admin\Dashboard::index');
-        $routes->get('pengguna', 'Admin\Pengguna::index');
+        $routes->post('toggle-aktif/(:num)', 'Admin\Dashboard::toggleAktif/$1');
+        $routes->post('ubah-role/(:num)', 'Admin\Dashboard::ubahRole/$1');
     });
 });

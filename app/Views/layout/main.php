@@ -47,7 +47,7 @@
                     <?php if (session()->get('role') === 'admin'): ?>
                         <li class="nav-item">
                             <a class="nav-link <?= str_contains(current_url(), '/admin') ? 'active' : '' ?>" href="<?= base_url('admin') ?>">
-                                <i class="bi bi-speedometer2"></i> Admin
+                                <i class="bi bi-shield-lock"></i> Admin Panel
                             </a>
                         </li>
                     <?php endif; ?>
