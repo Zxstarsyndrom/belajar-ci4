@@ -51,11 +51,6 @@
                             <i class="bi bi-info-circle"></i> Tentang
                         </a>
                     </li>
-                    <li class="nav-item">
-                        <a class="nav-link <?= str_contains(current_url(), '/profil') ? 'active' : '' ?>" href="<?= base_url('profil') ?>">
-                            <i class="bi bi-person-vcard"></i> Profil
-                        </a>
-                    </li>
                 </ul>
 
                 <div class="navbar-nav">
