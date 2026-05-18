@@ -36,11 +36,21 @@
                             <i class="bi bi-journals"></i> Buku
                         </a>
                     </li>
-                    <li class="nav-item">
-                        <a class="nav-link <?= str_contains(current_url(), '/kategori') ? 'active' : '' ?>" href="<?= base_url('kategori') ?>">
-                            <i class="bi bi-tags"></i> Kategori
-                        </a>
-                    </li>
+                    <?php if (in_array(session()->get('role'), ['admin', 'petugas'])): ?>
+                        <li class="nav-item">
+                            <a class="nav-link <?= str_contains(current_url(), '/kategori') ? 'active' : '' ?>" href="<?= base_url('kategori') ?>">
+                                <i class="bi bi-tags"></i> Kategori
+                            </a>
+                        </li>
+                    <?php endif; ?>
+
+                    <?php if (session()->get('role') === 'admin'): ?>
+                        <li class="nav-item">
+                            <a class="nav-link <?= str_contains(current_url(), '/admin') ? 'active' : '' ?>" href="<?= base_url('admin') ?>">
+                                <i class="bi bi-speedometer2"></i> Admin
+                            </a>
+                        </li>
+                    <?php endif; ?>
                     <li class="nav-item">
                         <a class="nav-link <?= str_contains(current_url(), '/galeri') ? 'active' : '' ?>" href="<?= base_url('galeri') ?>">
                             <i class="bi bi-images"></i> Galeri

@@ -21,9 +21,11 @@
         <a href='<?= base_url('buku/ekspor') ?>' class='btn btn-success'>
             <i class='bi bi-file-earmark-spreadsheet'></i> Ekspor CSV
         </a>
+        <?php if (in_array(session()->get('role'), ['admin', 'petugas'])): ?>
         <a href='<?= base_url('buku/tambah') ?>' class='btn btn-primary'>
             <i class='bi bi-plus-circle'></i> Tambah Buku
         </a>
+        <?php endif; ?>
     </div>
 </div>
 <!-- Form Pencarian -->
@@ -96,6 +98,7 @@
                                         btn-sm btn-info' title='Detail'>
                                 <i class='bi bi-eye'></i>
                             </a>
+                            <?php if (in_array(session()->get('role'), ['admin', 'petugas'])): ?>
                             <a href='<?= base_url('buku/edit/' . $b['id']) ?>' class='btn
                                         btn-sm btn-warning' title='Edit'>
                                 <i class='bi bi-pencil'></i>
@@ -103,10 +106,11 @@
                             <a href='<?= base_url('buku/hapus/' . $b['id']) ?>'
                                 class='btn btn-sm btn-danger'
                                 title='Hapus'
-                                onclick="return confirm('Yakin ingin menghapus buku \" <?=
-                                                                                        esc($b['judul'], 'js') ?>\"?')">
+                                onclick="return confirm('Yakin ingin menghapus buku \&quot; <?=
+                                                                                        esc($b['judul'], 'js') ?>\&quot;?')">
                                 <i class='bi bi-trash'></i>
                             </a>
+                            <?php endif; ?>
                         </td>
                     </tr>
                 <?php endforeach; ?>
