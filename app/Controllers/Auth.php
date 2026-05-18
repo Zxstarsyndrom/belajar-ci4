@@ -34,21 +34,41 @@ class Auth extends BaseController
                 ->with('errors', $this->validator->getErrors());
         }
 
+        // Cek apakah akun sedang dikunci
+        if (session()->getTempdata('login_locked')) {
+            return redirect()->back()->withInput()
+                ->with('error', 'Akun dikunci selama 10 menit akibat terlalu banyak percobaan login.');
+        }
+
         $identifier = $this->request->getPost('identifier');
         $password = $this->request->getPost('password');
         $user = $this->userModel->cariUserAktif($identifier);
 
-        // Gunakan pesan generik agar attacker tidak tahu
-        // apakah username atau password yang salah (security best practice)
         $pesanError = 'Username/email atau password salah. Silakan coba lagi.';
 
         if (!$user || !password_verify($password, $user['password'])) {
-            // Jika user tidak ada, tetap jalankan password_verify
-            // untuk mencegah timing attack yang mengukur waktu respons
+            // Jika user tidak ada, tetap jalankan password_verify untuk timing attack
             if (!$user) password_verify($password, '$2y$12$dummy_hash_untuk_timing');
+            
+            // Catat kegagalan login
+            $attempts = session()->get('login_attempts') ?? 0;
+            $attempts++;
+            
+            if ($attempts >= 5) {
+                // Kunci akun selama 10 menit (600 detik)
+                session()->setTempdata('login_locked', true, 600); 
+                session()->remove('login_attempts');
+                $pesanError = 'Akun dikunci selama 10 menit akibat terlalu banyak percobaan login.';
+            } else {
+                session()->set('login_attempts', $attempts);
+            }
+
             session()->setFlashdata('error', $pesanError);
             return redirect()->to('/login');
         }
+
+        // Reset hitungan setelah login berhasil
+        session()->remove('login_attempts');
 
         // Login berhasil — simpan data ke session
         session()->set([
