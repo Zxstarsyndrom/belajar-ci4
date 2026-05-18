@@ -42,6 +42,10 @@ $routes->get('logout', 'Auth::logout');
 // ROUTES YANG MEMBUTUHKAN LOGIN
 // ═══════════════════════════════════════════
 $routes->group('', ['filter' => 'auth'], function ($routes) {
+    // Akun
+    $routes->get('akun/ganti-password', 'Akun::gantiPassword');
+    $routes->post('akun/proses-ganti-password', 'Akun::prosesGantiPassword');
+
     // Buku - READ boleh semua yang sudah login
     $routes->get('buku', 'Buku::index');
     $routes->get('buku/detail/(:num)', 'Buku::detail/$1');

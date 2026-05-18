@@ -21,7 +21,7 @@
                 <div class="row">
                     <div class="col-md-4 text-center">
                         <img src="<?= esc(avatar_url($profil['nama'])) ?>" alt="Avatar <?= esc($profil['nama']) ?>" class="rounded-circle mb-3" width="140" height="140">
-                        <div class="fs-4 fw-bold mb-1"><?= esc(inisial_nama($profil['nama'])) ?></div>``
+                        <div class="fs-4 fw-bold mb-1"><?= esc(inisial_nama($profil['nama'])) ?></div>
                     </div>
                     <div class="col-md-8">
                         <table class="table table-borderless">
@@ -69,6 +69,29 @@
                 </div>
             </div>
         </div>
+
+        <!-- Kartu Pengaturan Akun -->
+        <div class="card shadow mt-4 mb-4">
+            <div class="card-header bg-white py-3">
+                <h6 class="mb-0 fw-bold text-muted"><i class="bi bi-gear me-2"></i> PENGATURAN AKUN</h6>
+            </div>
+            <div class="list-group list-group-flush">
+                <a href="<?= base_url('akun/ganti-password') ?>" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center py-3">
+                    <div>
+                        <i class="bi bi-key text-secondary me-3 fs-5 align-middle"></i> 
+                        <span class="align-middle">Ganti Password</span>
+                    </div>
+                    <i class="bi bi-chevron-right text-muted"></i>
+                </a>
+                <a href="<?= base_url('logout') ?>" class="list-group-item list-group-item-action text-danger d-flex justify-content-between align-items-center py-3">
+                    <div>
+                        <i class="bi bi-box-arrow-right me-3 fs-5 align-middle"></i> 
+                        <span class="align-middle">Keluar dari Akun</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+
     </div>
 </div>
 
